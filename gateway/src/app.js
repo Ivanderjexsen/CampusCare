@@ -1,12 +1,15 @@
+
 const express = require('express');
 const cors = require('cors');
 
 const authRoutes = require('./routes/authRoutes');
+const complaintRoutes = require('./routes/complaintRoutes');
+const resolutionRoutes = require('./routes/resolutionRoutes');
+
 const authenticateToken = require('./middleware/authMiddleware');
+const authorizeRole = require('./middleware/authorizeRole');
 
 const app = express();
-
-const authorizeRole = require('./middleware/authorizeRole');
 
 // Middleware
 app.use(cors({
@@ -35,6 +38,12 @@ app.get('/health', (req, res) => {
 
 // Route autentikasi
 app.use('/auth', authRoutes);
+
+// Route Complaint Service
+app.use('/api/complaints', complaintRoutes);
+
+// Route Resolution Service
+app.use('/api/resolutions', resolutionRoutes);
 
 // Route profil pengguna yang membutuhkan JWT
 app.get('/auth/me', authenticateToken, (req, res) => {
